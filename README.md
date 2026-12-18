@@ -1,6 +1,6 @@
 # Engineering Design & Debugging Lab
 
-A senior systems-engineering reference repository combining **12 concrete system design architecture specifications** and **15 executable Python root-cause debugging labs** with automated failure-reproduction and fix-verification tests.
+A senior systems-engineering reference repository combining **12 concrete system design architecture specifications**, **15 executable Python root-cause debugging labs**, and a **14-topic differential-tested DSA interview oracle suite** (`60/60` pytest checks passing in `< 1s`).
 
 - **Zero external runtime dependencies:** All 15 debugging labs run strictly on the Python 3.11+ standard library (`< 40 MB` RSS).
 - **Empirically verified invariants:** Every debugging lab ships both a deterministic `*_buggy` reproducer (proven to fail its regression check in CI) and a minimal `*_fixed` implementation (proven to pass 100%).
@@ -26,12 +26,16 @@ engineering-design-and-debugging-lab/
 │   ├── 11-vulnerability-finding-deduplication-pipeline.md
 │   └── 12-ml-experiment-reproducibility-registry.md
 ├── src/debuglabs/
-│   └── labs.py                  # 15 paired buggy/fixed Python production bug labs (stdlib only)
+│   ├── labs.py                  # 15 paired buggy/fixed Python production bug labs (stdlib only)
+│   └── dsa_oracle.py            # 14 canonical DSA algorithms paired with brute-force oracles
 ├── debugging/
 │   └── POSTMORTEMS.md           # Symptom, root cause, signal, fix & invariant for all 15 labs
+├── dsa-oracle/
+│   └── SPOKEN_EXPLANATIONS_7POINT.md  # 7-point verbal reasoning guide across all 14 topics
 ├── tests/
 │   ├── test_debug_labs.py       # 31 tests proving all 15 buggy fail & all 15 fixed pass
-│   └── test_design_docs.py      # 15 structural & quality-gate tests across all 12 specs + postmortems
+│   ├── test_design_docs.py      # 15 structural & quality-gate tests across all 12 specs + postmortems
+│   └── test_dsa_oracle.py       # 14 randomized differential fuzz suites (optimal vs. brute-force oracle)
 └── .github/workflows/ci.yml     # Python 3.11 & 3.13 CI matrix
 ```
 
@@ -80,6 +84,12 @@ Full incident analysis for each lab is documented in [`debugging/POSTMORTEMS.md`
 
 ---
 
+## 14-Topic Differential-Tested DSA Interview Oracle
+
+See [`dsa-oracle/SPOKEN_EXPLANATIONS_7POINT.md`](dsa-oracle/SPOKEN_EXPLANATIONS_7POINT.md) and [`src/debuglabs/dsa_oracle.py`](src/debuglabs/dsa_oracle.py). Covers all 14 core algorithmic domains (Arrays/Strings, Hash Maps, Two Pointers, Sliding Window, Binary Search, Monotonic Stack, Linked List, Trees, Graphs/Dijkstra, Dynamic Programming/LIS, Greedy Sweep-Line, Heap, Divide-and-Conquer Inversions, Bitmask Backtracking), with every optimal implementation fuzz-verified against an independent brute-force oracle.
+
+---
+
 ## Quickstart & Verification
 
 ```bash
@@ -89,7 +99,7 @@ pip install -e ".[dev]"
 pytest -v
 ```
 
-Expected result: **46 passed, 0 failed** (31 lab verification tests proving all 15 `buggy` implementations fail and all 15 `fixed` implementations pass, plus 15 structural/integrity checks on the 12 design specs and 15 postmortem entries).
+Expected result: **60 passed, 0 failed** (31 lab verification tests proving all 15 `buggy` implementations fail and all 15 `fixed` implementations pass, 15 structural/integrity checks on the 12 design specs + postmortems, and 14 differential fuzz oracle suites).
 
 ---
 
